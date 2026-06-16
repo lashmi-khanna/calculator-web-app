@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-tech-mode">
+    <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+        <span class="mode-icon">✦</span>
+    </button>
+
+    <div class="container">
+        <h2>YOU BASIC CALC</h2>
+        <form id="calc-form">
+            <div class="input-group">
+                <input type="number" id="num1" placeholder="First number (0.00)" step="any" required>
+            </div>
+            
+            <div class="op-selector-group">
+                <button type="button" class="op-select-btn active" data-op="+">+</button>
+                <button type="button" class="op-select-btn" data-op="-">−</button>
+                <button type="button" class="op-select-btn" data-op="*">×</button>
+                <button type="button" class="op-select-btn" data-op="/">÷</button>
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="num2" placeholder="Second number (0.00)" step="any" required>
+            </div>
+
+            <button type="submit" id="calc-btn">EXECUTE</button>
+        </form>
+
+        <div class="display-area">
+            <div id="calc-text" class="calc-text"></div>
+            <div id="result" class="result"></div>
+        </div>
+
+        <div class="history-area">
+            <h3>LOG HISTORY</h3>
+            <div id="history-list" class="history-list">
+                </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

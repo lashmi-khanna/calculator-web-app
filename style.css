@@ -1,0 +1,290 @@
+
+:root {
+    --bg-global: #0b0c0e;         
+    --bg-card: #121418;           
+    --accent-glow: #00ffd1;
+    --text-main: #f3f4f6;          
+    --text-muted: #64748b;         
+    --border-color: #222630;      
+    --input-bg: #181b22;           
+    --btn-hover-glow: rgba(0, 255, 209, 0.15);
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 50px rgba(0, 255, 209, 0.03);
+}
+
+.light-tech-mode {
+    --bg-global: #f4f6f9;
+    --bg-card: #ffffff;
+    --accent-glow: #00b49d;       
+    --text-main: #0f172a;
+    --text-muted: #94a3b8;
+    --border-color: #e2e8f0;
+    --input-bg: #f8fafc;
+    --btn-hover-glow: rgba(0, 180, 157, 0.1);
+    --shadow: 0 20px 40px rgba(15, 23, 42, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-global);
+}
+
+
+.theme-btn {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--accent-glow);
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow);
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 380px;
+    background-color: var(--bg-card);
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+}
+
+h2 {
+    text-align: center;
+    color: var(--text-main);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    opacity: 0.9;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+form input, form button {
+    width: 100%;
+    border: none;
+    outline: none;
+    border-radius: 14px;
+    padding: 0 20px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+form input {
+    border: 1px solid var(--border-color);
+    height: 3.5rem;
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+form input:focus {
+    border-color: var(--accent-glow);
+    box-shadow: 0 0 10px var(--btn-hover-glow);
+}
+
+
+form input::-webkit-outer-spin-button,
+form input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+.op-selector-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.op-select-btn {
+    height: 3.5rem;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-size: 1.4rem;
+    font-weight: 600;
+    border-radius: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+.op-select-btn:hover {
+    border-color: var(--accent-glow);
+    box-shadow: 0 0 10px var(--btn-hover-glow);
+}
+
+
+.op-select-btn.active {
+    background-color: var(--accent-glow);
+    color: #0b0c0e; /* Dark lettering contrast over bright buttons */
+    border-color: var(--accent-glow);
+    box-shadow: 0 4px 20px var(--btn-hover-glow);
+}
+
+
+button[type="submit"] {
+    height: 3.5rem;
+    background-color: var(--accent-glow);
+    color: #0b0c0e;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    margin-top: 4px;
+    box-shadow: 0 4px 20px var(--btn-hover-glow);
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px var(--accent-glow);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+
+.display-area {
+    text-align: center;
+    min-height: 95px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: var(--input-bg);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+}
+
+.calc-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    opacity: 0.6;
+    margin-bottom: 4px;
+    min-height: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.result {
+    font-size: 2.2rem;
+    color: var(--accent-glow);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 12px var(--btn-hover-glow);
+}
+
+
+.history-area {
+    border-top: 1px dashed var(--border-color);
+    padding-top: 15px;
+    margin-top: 5px;
+}
+
+.history-area h3 {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.history-list {
+    max-height: 95px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+}
+
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    animation: LogSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hist-eq {
+    color: var(--text-main);
+    opacity: 0.65;
+}
+
+.hist-res {
+    color: var(--accent-glow);
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(0, 255, 209, 0.1);
+}
+
+
+.history-list::-webkit-scrollbar {
+    width: 4px;
+}
+.history-list::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+.history-list::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-glow);
+}
+
+
+.animate-result {
+    animation: CyberReveal 0.45s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes CyberReveal {
+    0% { transform: scale(0.96) translateY(8px); opacity: 0; filter: blur(6px); }
+    100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0); }
+}
+
+@keyframes LogSlideIn {
+    0% { transform: translateY(-5px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
